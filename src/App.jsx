@@ -1,121 +1,102 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app-container">
+
+      {/* Header */}
+      <header className="site-header">
+        <div className="header-content">
+
+          <a href="/" className="brand">
+            <div className="brand-icon">
+              <span>ز</span>
+            </div>
+
+            <div className="brand-info">
+              <h1>زلزله‌نمای ایران</h1>
+              <span>سامانه پایش و بررسی زلزله‌ها</span>
+            </div>
+          </a>
+
+          <nav className="main-nav">
+            <a href="#home" className="nav-link active">صفحه اصلی</a>
+            <a href="#map" className="nav-link">نقشه زلزله‌ها</a>
+            <a href="#earthquakes" className="nav-link">فهرست زلزله‌ها</a>
+            <a href="#about" className="nav-link">درباره پروژه</a>
+          </nav>
+
         </div>
-        <div>
-          <h1>Get started</h1>
+      </header>
+
+      {/* Main */}
+      <main className="main-content" id="home">
+
+        {/* Introduction */}
+        <section className="intro-section">
+          <div className="intro-text">
+            <span className="intro-label">سامانه پایش لرزه‌ای ایران</span>
+
+            <h2>
+              زلزله‌های ایران را
+              <span> دقیق‌تر بررسی کنید</span>
+            </h2>
+
+            <p>
+              مشاهده و بررسی زلزله‌های ثبت‌شده در ایران،
+              همراه با اطلاعات مکانی، زمانی و آماری.
+            </p>
+          </div>
+        </section>
+
+        {/* Dashboard Placeholder */}
+        <section className="dashboard-section">
+
+          <div className="section-heading">
+            <h2>نمای کلی زلزله‌ها</h2>
+            <span>اطلاعات ثبت‌شده</span>
+          </div>
+
+          <div className="dashboard-grid">
+
+            <div className="map-placeholder" id="map">
+              <div className="placeholder-content">
+                <span className="placeholder-icon">⌖</span>
+                <h3>نقشه زلزله‌های ایران</h3>
+                <p>نقشه و موقعیت زلزله‌ها در این بخش نمایش داده می‌شود.</p>
+              </div>
+            </div>
+
+            <div className="list-placeholder" id="earthquakes">
+              <div className="placeholder-content">
+                <span className="placeholder-icon">≡</span>
+                <h3>فهرست زلزله‌های اخیر</h3>
+                <p>اطلاعات زلزله‌های ثبت‌شده در این بخش قرار می‌گیرد.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        {/* About */}
+        <section className="about-section" id="about">
+          <h2>درباره زلزله‌نمای ایران</h2>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            این سامانه با هدف نمایش و بررسی اطلاعات زلزله‌های ثبت‌شده
+            در ایران و فراهم کردن دسترسی ساده‌تر به داده‌های لرزه‌ای
+            طراحی شده است.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        </section>
 
-      <div className="ticks"></div>
+      </main>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {/* Footer */}
+      <footer className="site-footer">
+        <p>زلزله‌نمای ایران | پروژه دانشجویی مهندسی کامپیوتر</p>
+      </footer>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </div>
   )
 }
 
