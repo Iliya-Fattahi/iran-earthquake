@@ -1,7 +1,16 @@
 
+import { useState } from 'react'
 import './App.css'
 
 function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+
+  const handleNavigation = (section) => {
+    setActiveSection(section)
+    setIsMenuOpen(false)
+  }
+
   return (
     <div className="app-container">
 
@@ -9,7 +18,11 @@ function App() {
       <header className="site-header">
         <div className="header-content">
 
-          <a href="/" className="brand">
+          <a
+            href="#home"
+            className="brand"
+            onClick={() => handleNavigation('home')}
+          >
             <div className="brand-icon">
               <span>ز</span>
             </div>
@@ -20,13 +33,55 @@ function App() {
             </div>
           </a>
 
-          <nav className="main-nav">
-            <a href="#home" className="nav-link active">صفحه اصلی</a>
-            <a href="#map" className="nav-link">نقشه زلزله‌ها</a>
-            <a href="#earthquakes" className="nav-link">فهرست زلزله‌ها</a>
-            <a href="#about" className="nav-link">درباره پروژه</a>
-          </nav>
+          {/* Mobile Menu Button */}
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={isMenuOpen ? 'بستن منو' : 'باز کردن منو'}
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
 
+          {/* Navigation */}
+          <nav className={`main-nav ${isMenuOpen ? 'menu-open' : ''}`}>
+
+            <a
+              href="#home"
+              className={`nav-link ${activeSection === 'home' ? 'active' : ''}`}
+              onClick={() => handleNavigation('home')}
+            >
+              صفحه اصلی
+            </a>
+
+            <a
+              href="#map"
+              className={`nav-link ${activeSection === 'map' ? 'active' : ''}`}
+              onClick={() => handleNavigation('map')}
+            >
+              نقشه زلزله‌ها
+            </a>
+
+            <a
+              href="#earthquakes"
+              className={`nav-link ${activeSection === 'earthquakes' ? 'active' : ''}`}
+              onClick={() => handleNavigation('earthquakes')}
+            >
+              فهرست زلزله‌ها
+            </a>
+
+            <a
+              href="#about"
+              className={`nav-link ${activeSection === 'about' ? 'active' : ''}`}
+              onClick={() => handleNavigation('about')}
+            >
+              درباره پروژه
+            </a>
+
+          </nav>
         </div>
       </header>
 
@@ -50,7 +105,7 @@ function App() {
           </div>
         </section>
 
-        {/* Dashboard Placeholder */}
+        {/* Dashboard */}
         <section className="dashboard-section">
 
           <div className="section-heading">
@@ -64,7 +119,9 @@ function App() {
               <div className="placeholder-content">
                 <span className="placeholder-icon">⌖</span>
                 <h3>نقشه زلزله‌های ایران</h3>
-                <p>نقشه و موقعیت زلزله‌ها در این بخش نمایش داده می‌شود.</p>
+                <p>
+                  نقشه و موقعیت زلزله‌ها در این بخش نمایش داده می‌شود.
+                </p>
               </div>
             </div>
 
@@ -72,7 +129,9 @@ function App() {
               <div className="placeholder-content">
                 <span className="placeholder-icon">≡</span>
                 <h3>فهرست زلزله‌های اخیر</h3>
-                <p>اطلاعات زلزله‌های ثبت‌شده در این بخش قرار می‌گیرد.</p>
+                <p>
+                  اطلاعات زلزله‌های ثبت‌شده در این بخش قرار می‌گیرد.
+                </p>
               </div>
             </div>
 

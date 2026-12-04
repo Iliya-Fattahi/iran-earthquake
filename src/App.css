@@ -1,5 +1,8 @@
 
-/* General */
+/* ==============================
+   General
+================================= */
+
 .app-container {
   min-height: 100vh;
   display: flex;
@@ -7,7 +10,10 @@
   background: var(--bg);
 }
 
-/* Header */
+/* ==============================
+   Header
+================================= */
+
 .site-header {
   width: 100%;
   height: 72px;
@@ -29,6 +35,8 @@
   gap: 24px;
 }
 
+/* Brand */
+
 .brand {
   display: flex;
   align-items: center;
@@ -37,31 +45,37 @@
 }
 
 .brand-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
   background: var(--primary);
-  color: white;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .brand-info h1 {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   margin: 0;
   color: var(--primary);
+  line-height: 1.5;
 }
 
 .brand-info span {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 400;
   color: var(--text-muted);
-  margin-top: 1px;
+  margin-top: 2px;
+  line-height: 1.5;
 }
+
+/* Desktop Navigation */
 
 .main-nav {
   display: flex;
@@ -73,9 +87,10 @@
   padding: 9px 14px;
   border-radius: 8px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   transition: 150ms ease;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -89,7 +104,40 @@
   font-weight: 600;
 }
 
-/* Main Content */
+/* Mobile Menu Button */
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: 200ms ease;
+}
+
+.menu-toggle:hover {
+  background: #F1F5F9;
+}
+
+/* ==============================
+   Main Content
+================================= */
+
 .main-content {
   width: 100%;
   max-width: 1440px;
@@ -98,30 +146,19 @@
   flex: 1;
 }
 
-/* Introduction */
+/* ==============================
+   Introduction
+================================= */
+
 .intro-section {
-  background: linear-gradient(110deg, #0D1B2A, #1D416B);
-  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 36px 40px;
-  color: white;
   margin-bottom: 32px;
   position: relative;
   overflow: hidden;
-}
-
-.intro-section::after {
-  content: '';
-  position: absolute;
-  width: 250px;
-  height: 250px;
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 50%;
-  left: -60px;
-  top: -110px;
-  box-shadow:
-    0 0 0 35px rgba(255,255,255,0.03),
-    0 0 0 70px rgba(255,255,255,0.02);
-  pointer-events: none;
+  box-shadow: var(--shadow-card);
 }
 
 .intro-text {
@@ -131,31 +168,39 @@
 
 .intro-label {
   display: inline-block;
-  color: #BFDBFE;
+  color: var(--blue);
+  background: var(--blue-light);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
   margin-bottom: 12px;
 }
 
 .intro-text h2 {
-  color: white;
+  color: var(--text-primary);
   font-size: 28px;
   font-weight: 700;
   margin: 0 0 12px;
 }
 
 .intro-text h2 span {
-  color: #93C5FD;
+  color: var(--blue);
 }
 
 .intro-text p {
-  color: #DCE7F5;
+  color: var(--text-secondary);
   font-size: 14px;
+  font-weight: 400;
   margin: 0;
   max-width: 650px;
+  line-height: 1.9;
 }
 
-/* Dashboard */
+/* ==============================
+   Dashboard
+================================= */
+
 .dashboard-section {
   margin-bottom: 32px;
 }
@@ -228,7 +273,10 @@
   margin: 0;
 }
 
-/* About */
+/* ==============================
+   About
+================================= */
+
 .about-section {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -250,7 +298,10 @@
   margin: 0;
 }
 
-/* Footer */
+/* ==============================
+   Footer
+================================= */
+
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
@@ -264,8 +315,12 @@
   margin: 0;
 }
 
-/* Responsive */
+/* ==============================
+   Tablet
+================================= */
+
 @media (max-width: 900px) {
+
   .header-content {
     padding: 0 20px;
   }
@@ -276,7 +331,7 @@
 
   .nav-link {
     padding: 8px 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .dashboard-grid {
@@ -289,26 +344,50 @@
   }
 }
 
+/* ==============================
+   Mobile
+================================= */
+
 @media (max-width: 650px) {
+
   .site-header {
     height: auto;
   }
 
   .header-content {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 14px 16px 10px;
-    gap: 12px;
+    min-height: 64px;
+    height: auto;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .menu-toggle {
+    display: flex;
   }
 
   .main-nav {
+    display: none;
     width: 100%;
-    overflow-x: auto;
-    padding-bottom: 4px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 0 4px;
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .main-nav.menu-open {
+    display: flex;
   }
 
   .nav-link {
-    white-space: nowrap;
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    text-align: right;
+    font-size: 14px;
   }
 
   .main-content {
@@ -331,4 +410,27 @@
   .list-placeholder {
     min-height: 300px;
   }
+
+  .about-section {
+    padding: 20px;
+  }
+
+  .site-footer {
+    padding: 16px;
+  }
+}
+/* Navigation Focus Fix */
+.nav-link {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-link:focus {
+  outline: none;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 8px;
 }
