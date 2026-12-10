@@ -1,0 +1,85 @@
+
+.earthquake-container {
+  direction: rtl;
+  width: 100%;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.earthquake-container h2 {
+  color: var(--text-primary);
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.earthquake-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-card span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.stat-card strong {
+  color: var(--blue);
+  font-size: 24px;
+}
+
+.earthquake-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.earthquake-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+}
+
+.earthquake-item strong {
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.earthquake-item p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.earthquake-item span {
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--text-muted);
+  background: var(--bg);
+  border-radius: 10px;
+}
