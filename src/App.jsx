@@ -2,8 +2,27 @@
 import { useState } from 'react'
 import './App.css'
 import EarthquakeList from './components/EarthquakeList'
-
-const sampleEarthquakes = []
+" قسمت const sampleearthquakes برای قرار دادن فهرست زلزله ها "
+const sampleEarthquakes = [
+  {
+    id: 1,
+    magnitude: 4.2,
+    location: 'استان کرمان، حوالی بم',
+    time: '2026-12-10T09:30:00'
+  },
+  {
+    id: 2,
+    magnitude: 3.5,
+    location: 'استان تهران، دماوند',
+    time: '2026-12-09T15:20:00'
+  },
+  {
+    id: 3,
+    magnitude: 5.1,
+    location: 'استان هرمزگان، بندرعباس',
+    time: '2026-12-08T11:45:00'
+  }
+]
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
