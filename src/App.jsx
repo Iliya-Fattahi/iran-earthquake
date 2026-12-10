@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import './App.css'
 import EarthquakeList from './components/EarthquakeList'
-" قسمت const sampleearthquakes برای قرار دادن فهرست زلزله ها "
+//قسمت const sampleearthquakes برای قرار دادن فهرست زلزله ها "
 const sampleEarthquakes = [
   {
     id: 1,
